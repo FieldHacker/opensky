@@ -112,7 +112,15 @@ const stops = new Set(
 );
 // Somebody in a hurry says it more than once.
 const once = (text) => text.replace(/^(\p{L}.*?)(?:[\s\p{P}]*\1)+$/u, "$1");
-const spokenStop = (text) => stops.has(once(stopText(spoken(text))));
+// People often lead into an English “stop” with “wait” or “no”. Only the whole
+// utterance counts, so “wait, stop the video” is still a request.
+const leadIn = /^(?:(?:wait|no|okay|ok)\b[\s,.!;:]*)+(?=\S)/;
+function spokenStop(input) {
+  const text = spoken(input);
+  if (stops.has(once(stopText(text)))) return true;
+  const rest = once(stopText(spoken(text.replace(leadIn, ""))));
+  return rest === "stop" || rest === "stop listening";
+}
 // Never fuzzy-match a transcript or treat a fragment of a request as an action.
 // Keep the phrasebook limited to scroll and opening two known applications.
 const shortcuts = new Map();
