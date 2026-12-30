@@ -131,10 +131,19 @@ const stops = new Set(
 );
 // Somebody in a hurry says it more than once.
 const once = (text) => text.replace(/^(\p{L}.*?)(?:[\s\p{P}]*\1)+$/u, "$1");
-const spokenStop = (text) => stops.has(once(stopText(spoken(text))));
+const wholeStop = (text) => stops.has(once(stopText(spoken(text))));
+// “Fill that in. Stop!” in one breath calls it off. Only a sentence of its own
+// counts at the end, so “Go to the bus stop” is still a request.
+const lastSentence = (text) =>
+  text
+    .trim()
+    .split(/(?<=[.!?。！？])\s+/u)
+    .at(-1);
+const spokenStop = (text) => wholeStop(text) || wholeStop(lastSentence(text));
 // “Stop” ends the work first. “Stop listening” always ends listening too.
 const stopsListening = (text) =>
-  spokenStop(text) && /listening|듣기|聆[听聽]/iu.test(text);
+  spokenStop(text) &&
+  /listening|듣기|聆[听聽]/iu.test(wholeStop(text) ? text : lastSentence(text));
 // Opens Opensky's own settings, not the computer's. Whisper has no single way to
 // write the name, and “your settings” is what it always hears.
 const settingsCommand = (text) =>

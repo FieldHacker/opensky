@@ -131,6 +131,8 @@ test("a spoken stop can be polite, addressed to Opensky or said twice", () => {
     "¡Para, para!",
     "停止停止",
     "停止，停止。",
+    "Fill that in. Stop!",
+    "Open the calendar! Please stop.",
   ])
     assert.equal(spokenStop(text), true, text);
   for (const text of [
@@ -141,6 +143,9 @@ test("a spoken stop can be polite, addressed to Opensky or said twice", () => {
     "Stop, then stop the video",
     "Stop stopping",
     "Opensky, please",
+    "Go to the bus stop",
+    "Stop. Open the calendar.",
+    "Fill that in. Don't stop.",
     "please",
     "",
     // Never slow, whatever a long recording turns into.
@@ -376,4 +381,10 @@ test("Opensky's own settings have a name, and the computer's keep theirs", () =>
     "",
   ])
     assert(!settingsCommand(text), text);
+});
+
+test("only the sentence that says stop decides about listening", () => {
+  const { stopsListening } = require("../app/languages");
+  assert.equal(stopsListening("Fill that in. Stop listening."), true);
+  assert.equal(stopsListening("I was listening to music. Stop."), false);
 });
