@@ -131,6 +131,9 @@ test("a spoken stop can be polite, addressed to Opensky or said twice", () => {
     "¡Para, para!",
     "停止停止",
     "停止，停止。",
+    "Never mind",
+    "Nevermind!",
+    "Cancel that, please",
   ])
     assert.equal(spokenStop(text), true, text);
   for (const text of [
@@ -141,6 +144,8 @@ test("a spoken stop can be polite, addressed to Opensky or said twice", () => {
     "Stop, then stop the video",
     "Stop stopping",
     "Opensky, please",
+    "Never mind, open the other one",
+    "Cancel that meeting",
     "please",
     "",
     // Never slow, whatever a long recording turns into.
